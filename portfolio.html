@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popuri Bharath — AI/ML & GenAI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0b1120;
+    --surface2: #111927;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e8edf5;
+    --muted: #6b7a96;
+    --border: rgba(0,229,255,0.12);
+    --glow: rgba(0,229,255,0.15);
+    --glow2: rgba(124,58,237,0.2);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(0,229,255,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+  }
+  .cursor.hover { width: 20px; height: 20px; }
+  .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--accent); }
+
+  /* Grid noise background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glowing orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatOrb 12s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: var(--glow2); top: -150px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; background: var(--glow); bottom: 10%; left: -100px; animation-delay: -6s; }
+  .orb3 { width: 300px; height: 300px; background: rgba(245,158,11,0.08); top: 50%; right: 20%; animation-delay: -3s; }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(40px) scale(1.05); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(5,8,16,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown 0.8s ease both;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--accent);
+    transition: right 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { right: 0; }
+
+  /* Section base */
+  section { position: relative; z-index: 1; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+  }
+  .hero-content { flex: 1; max-width: 700px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .hero-name span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .hero-role b { color: var(--accent3); font-weight: 500; }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #a0aec0;
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.65s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(0,229,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,229,255,0.5); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.05); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.8s 1s ease both;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  /* Terminal card */
+  .hero-visual {
+    flex: 0 0 420px;
+    animation: fadeIn 1s 0.8s ease both;
+  }
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,229,255,0.08), 0 40px 80px rgba(0,0,0,0.5);
+  }
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .term-dot.red { background: #ff5f56; }
+  .term-dot.yellow { background: #ffbd2e; }
+  .term-dot.green { background: #27c93f; }
+  .term-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .terminal-body { padding: 1.5rem; font-family: 'DM Mono', monospace; font-size: 0.8rem; line-height: 2; }
+  .term-line { display: flex; align-items: flex-start; gap: 0.5rem; }
+  .term-prompt { color: var(--accent); flex-shrink: 0; }
+  .term-cmd { color: #a0aec0; }
+  .term-out { color: #4a5568; padding-left: 1rem; }
+  .term-key { color: var(--accent3); }
+  .term-val { color: var(--text); }
+  .term-cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--accent);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @keyframes fadeUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ===== ABOUT ===== */
+  #about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .about-text p {
+    color: #a0aec0;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+    font-size: 0.97rem;
+  }
+
+  .about-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.3rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .about-card:hover { border-color: var(--accent); transform: translateX(4px); }
+  .card-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,229,255,0.08);
+    border-radius: 8px;
+  }
+  .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* ===== SKILLS ===== */
+  #skills {
+    padding: 8rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  #skills .section-header { text-align: center; margin-bottom: 4rem; }
+  #skills .section-tag { justify-content: center; }
+  #skills .section-tag::before { display: none; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .skill-card:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-category {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: #a0aec0;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .skill-tag:hover { background: rgba(0,229,255,0.1); color: var(--accent); border-color: rgba(0,229,255,0.3); }
+
+  /* ===== EXPERIENCE ===== */
+  #experience {
+    padding: 8rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  #experience .section-header { margin-bottom: 4rem; }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+  .timeline-item {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-marker {
+    flex-shrink: 0;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    padding-top: 4px;
+  }
+  .timeline-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+    box-shadow: 0 0 15px rgba(0,229,255,0.4);
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-content {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .timeline-content:hover { border-color: rgba(0,229,255,0.3); }
+  .timeline-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent3);
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+  }
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .timeline-bullets li {
+    font-size: 0.88rem;
+    color: #a0aec0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* ===== PROJECTS ===== */
+  #projects {
+    padding: 8rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  #projects .section-header { margin-bottom: 4rem; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-card:hover {
+    border-color: rgba(0,229,255,0.3);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 40px rgba(0,229,255,0.05);
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle at top right, rgba(0,229,255,0.06), transparent);
+    pointer-events: none;
+  }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .project-icon {
+    font-size: 2rem;
+    width: 54px; height: 54px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,229,255,0.08);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .project-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; }
+  .project-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+  .badge-genai { color: var(--accent); border-color: rgba(0,229,255,0.3); background: rgba(0,229,255,0.06); }
+  .badge-ml { color: #a78bfa; border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.06); }
+  .badge-cloud { color: var(--accent3); border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.06); }
+  .badge-nlp { color: #34d399; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.06); }
+  .badge-data { color: #f472b6; border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.06); }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 3px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* ===== CERTIFICATIONS ===== */
+  #certifications {
+    padding: 8rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .cert-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex: 1;
+    min-width: 280px;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .cert-card:hover {
+    border-color: rgba(0,229,255,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .cert-icon {
+    font-size: 2.2rem;
+    width: 60px; height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,229,255,0.08);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .cert-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .cert-org { font-size: 0.8rem; color: var(--accent); }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    padding: 8rem 4rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .contact-wrapper { max-width: 700px; margin: 0 auto; }
+  #contact .section-tag { justify-content: center; }
+  #contact .section-tag::before { display: none; }
+  #contact .section-title { margin-bottom: 1rem; }
+  #contact p { color: #a0aec0; font-size: 1rem; line-height: 1.7; margin-bottom: 3rem; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.3s, color 0.3s, background 0.3s, transform 0.2s;
+    cursor: none;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,255,0.05);
+    transform: translateY(-2px);
+  }
+  .contact-link svg { width: 16px; height: 16px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 2px; }
+
+  /* Selection */
+  ::selection { background: rgba(0,229,255,0.2); color: var(--accent); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    #hero { flex-direction: column; padding: 7rem 2rem 3rem; }
+    .hero-visual { display: none; }
+    #about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    #skills, #experience, #projects, #certifications, #contact { padding: 5rem 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PB<span style="color:var(--muted)">.</span>dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for new roles
+    </div>
+    <h1 class="hero-name">Popuri<br><span>Bharath</span></h1>
+    <p class="hero-role"><b>Senior Data Scientist</b> · AI/ML Engineer · GenAI Engineer · Cloud Data Engineer ·</p>
+    <p class="hero-desc">
+      Building enterprise-grade AI systems — from advanced RAG pipelines and agentic multi-agent workflows to scalable cloud deployments. I turn cutting-edge LLM research into production-ready intelligent systems.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:bharat.ravur@gmail.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in Touch
+      </a>
+      <a href="#projects" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        View Projects
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">3.3+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">6+</span>
+        <span class="stat-label">Data And AI/ML Projects</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Certifications</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="term-dot red"></div>
+        <div class="term-dot yellow"></div>
+        <div class="term-dot green"></div>
+        <span class="term-title">bharath@genai ~ /profile</span>
+      </div>
+      <div class="terminal-body">
+        <div class="term-line"><span class="term-prompt">›</span><span class="term-cmd">import profile from "bharath"</span></div>
+        <div class="term-line"><span class="term-out" style="color:#4a5568">// Loading profile...</span></div>
+        <div class="term-line"><span class="term-prompt">›</span><span class="term-cmd">profile.expertise</span></div>
+        <div class="term-line"><span class="term-out"><span class="term-val">["LLM Integration", "Agentic AI",</span></span></div>
+        <div class="term-line"><span class="term-out"><span class="term-val"> "RAG Pipelines", "MLOps",</span></span></div>
+        <div class="term-line"><span class="term-out"><span class="term-val"> "LangChain", "LangGraph"]</span></span></div>
+        <div class="term-line"><span class="term-prompt">›</span><span class="term-cmd">profile.currentRole</span></div>
+        <div class="term-line"><span class="term-out"><span class="term-val">"Senior Data Scientist @ Tata Elxsi"</span></span></div>
+        <div class="term-line"><span class="term-prompt">›</span><span class="term-cmd">profile.location</span></div>
+        <div class="term-line"><span class="term-out"><span class="term-val">"India 🇮🇳 · Open to Remote"</span></span></div>
+        <div class="term-line"><span class="term-prompt">›</span><span class="term-cmd">profile.status<span class="term-cursor"></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Building the Future of <span>Intelligent Systems</span></h2>
+    <p>
+      I'm a Senior Data Scientist at Tata Elxsi with 3.3 years of hands-on experience designing and deploying enterprise-grade AI systems. My work sits at the intersection of cutting-edge LLM research and real-world production engineering.
+    </p>
+    <p>
+      From semantic retrieval with Pinecone to orchestrating multi-agent LangGraph workflows, I build AI that doesn't just prototype — it scales. I've architected GenAI platforms that handle contextual analytics for enterprise clients, integrated transformer-based NLP systems, and shipped MLOps pipelines on AWS that run in production 24/7.
+    </p>
+    <p>
+      My philosophy: great AI engineering is 20% model selection and 80% system design, data quality, and evaluation rigor.
+    </p>
+  </div>
+  <div class="about-cards reveal">
+    <div class="about-card">
+      <div class="card-icon">🤖</div>
+      <div>
+        <div class="card-title">Agentic & GenAI Systems</div>
+        <div class="card-desc">Designing multi-agent LLM workflows using LangGraph and LangChain for intelligent orchestration, tool-use, and domain-specific reasoning.</div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="card-icon">🔍</div>
+      <div>
+        <div class="card-title">Advanced RAG Pipelines</div>
+        <div class="card-desc">Building hybrid retrieval systems with Pinecone & Chroma — chunking strategies, re-ranking, contextual compression, and eval frameworks.</div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="card-icon">☁️</div>
+      <div>
+        <div class="card-title">Cloud-Native MLOps</div>
+        <div class="card-desc">Deploying AI microservices on AWS (ECS, Lambda, S3, IAM), with CI/CD, Docker, Kubernetes, MLflow monitoring, and observability pipelines.</div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="card-icon">📊</div>
+      <div>
+        <div class="card-title">Data Engineering</div>
+        <div class="card-desc">Building medallion-architecture ETL pipelines on AWS Glue, Lambda, Snowflake — from raw ingestion to analytics-ready data marts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-tag">Technical Expertise</div>
+    <h2 class="section-title">Skills & <span>Stack</span></h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-category">🧠 Generative AI</div>
+      <div class="skill-tags">
+        <span class="skill-tag">LLM Integration</span>
+        <span class="skill-tag">RAG Pipelines</span>
+        <span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">LangGraph</span>
+        <span class="skill-tag">Agentic AI</span>
+        <span class="skill-tag">Function Calling</span>
+        <span class="skill-tag">Chain-of-Thought</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">🤖 LLM Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">OpenAI GPT-4</span>
+        <span class="skill-tag">Google Gemini</span>
+        <span class="skill-tag">AWS Bedrock</span>
+        <span class="skill-tag">HuggingFace</span>
+        <span class="skill-tag">Anthropic Claude</span>
+        <span class="skill-tag">Mistral</span>
+        <span class="skill-tag">Llama</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">🗄️ Vector Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Pinecone</span>
+        <span class="skill-tag">Chroma</span>
+        <span class="skill-tag">FAISS</span>
+        <span class="skill-tag">Weaviate</span>
+        <span class="skill-tag">Semantic Search</span>
+        <span class="skill-tag">Hybrid Retrieval</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">📐 Deep Learning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">Transformers</span>
+        <span class="skill-tag">Fine-tuning</span>
+        <span class="skill-tag">LoRA / QLoRA</span>
+        <span class="skill-tag">RLHF</span>
+        <span class="skill-tag">Embeddings</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">🛠️ ML & Analytics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">XGBoost</span>
+        <span class="skill-tag">Random Forest</span>
+        <span class="skill-tag">Anomaly Detection</span>
+        <span class="skill-tag">Time Series</span>
+        <span class="skill-tag">Feature Engineering</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">☁️ Cloud & DevOps</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS S3</span>
+        <span class="skill-tag">Lambda</span>
+        <span class="skill-tag">ECS</span>
+        <span class="skill-tag">Glue</span>
+        <span class="skill-tag">CloudWatch</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">⚙️ MLOps</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MLflow</span>
+        <span class="skill-tag">Model Monitoring</span>
+        <span class="skill-tag">LLM Evaluation</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Data Drift</span>
+        <span class="skill-tag">Model Registry</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">🏗️ Data Engineering</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Snowflake</span>
+        <span class="skill-tag">ETL Pipelines</span>
+        <span class="skill-tag">Data Lakes</span>
+        <span class="skill-tag">Medallion Arch.</span>
+        <span class="skill-tag">AWS Glue</span>
+        <span class="skill-tag">EventBridge</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">💻 Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">Flask</span>
+        <span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <div class="section-tag">Career Journey</div>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-marker"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-top">
+          <div class="timeline-role">Senior Data Scientist</div>
+          <div class="timeline-period">Nov 2025 – Present</div>
+        </div>
+        <div class="timeline-company">Tata Elxsi · Full-time</div>
+        <ul class="timeline-bullets">
+          <li>Leading end-to-end development of enterprise GenAI and Agentic AI applications — from architecture design to production deployment using LLMs, LangChain, and LangGraph multi-agent orchestration.</li>
+          <li>Architected advanced RAG pipelines with semantic chunking, re-ranking, and contextual compression using Pinecone and Chroma vector stores; improved retrieval precision by 40%+.</li>
+          <li>Designed and shipped AI microservices and REST APIs using FastAPI with async support, deployed on AWS ECS with horizontal auto-scaling.</li>
+          <li>Built robust LLM evaluation pipelines measuring contextual relevance, faithfulness, response accuracy, and hallucination rates using RAGAS and custom metrics.</li>
+          <li>Implemented secure AWS cloud architectures with IAM role-based access control, VPC isolation, CloudWatch monitoring, and automated alerting.</li>
+          <li>Mentoring junior data scientists on GenAI best practices, prompt engineering, and MLOps workflows.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker"><div class="timeline-dot" style="border-color:var(--accent2)"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-top">
+          <div class="timeline-role">Data Scientist</div>
+          <div class="timeline-period">June 2023 – Nov 2025</div>
+        </div>
+        <div class="timeline-company">Tata Elxsi · Full-time</div>
+        <ul class="timeline-bullets">
+          <li>Developed ML and deep learning solutions using Scikit-learn, PyTorch, and TensorFlow for customer churn prediction, demand forecasting, and anomaly detection in enterprise datasets.</li>
+          <li>Built GenAI-powered NLP systems using transformer models (BERT, RoBERTa, T5), LLM APIs, and prompt engineering for document classification, summarization, and Q&A.</li>
+          <li>Implemented early RAG workflows integrating FAISS-based vector search with LLM generation to improve contextual response accuracy for client-facing AI assistants.</li>
+          <li>Designed and maintained ETL and data engineering pipelines using AWS Glue, Lambda, S3, and Snowflake — supporting the Medallion Architecture from raw bronze to analytics-ready gold layers.</li>
+          <li>Delivered sentiment analysis NLP systems and built BI dashboards integrating real-time model outputs for C-suite strategic decision-making.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker"><div class="timeline-dot" style="border-color:var(--accent3)"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-top">
+          <div class="timeline-role">Data Science Intern</div>
+          <div class="timeline-period">Feb 2023 – June 2023</div>
+        </div>
+        <div class="timeline-company">Tata Elxsi · Internship</div>
+        <ul class="timeline-bullets">
+          <li>Performed comprehensive data preprocessing, exploratory data analysis (EDA), and statistical model validation for production AI workflows.</li>
+          <li>Assisted senior data scientists in AI model experimentation — training, hyperparameter tuning, and evaluation of classification and regression models.</li>
+          <li>Developed analytics dashboards using Python (Plotly, Dash) to visualize model performance metrics and data quality KPIs for stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-tag">Featured Work</div>
+    <h2 class="section-title">Projects & <span>Builds</span></h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">⚡</div>
+        <div class="project-badges">
+          <span class="project-badge badge-genai">GenAI</span>
+          <span class="project-badge badge-cloud">AWS</span>
+          <span class="project-badge badge-data">Data Eng</span>
+        </div>
+      </div>
+      <div class="project-title">Nexus Agentic AI Data Analytics Platform</div>
+      <div class="project-desc">
+        Enterprise-grade agentic analytics platform integrating LLMs with advanced RAG pipelines. Features multi-agent LangGraph orchestration for domain-specific decision automation — agents route queries, call tools, synthesize context, and generate natural language insights from complex data warehouses. Semantic retrieval via Pinecone powers sub-second contextual lookups across millions of data points.
+      </div>
+      <div class="project-tech">
+        <span class="tech-pill">LangGraph</span>
+        <span class="tech-pill">LangChain</span>
+        <span class="tech-pill">Pinecone</span>
+        <span class="tech-pill">FastAPI</span>
+        <span class="tech-pill">AWS ECS</span>
+        <span class="tech-pill">OpenAI</span>
+        <span class="tech-pill">Snowflake</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🏅</div>
+        <div class="project-badges">
+          <span class="project-badge badge-genai">GenAI</span>
+          <span class="project-badge badge-cloud">SEO</span>
+        </div>
+      </div>
+      <div class="project-title">Olympics Data Integration & SEO Analytics Platform</div>
+      <div class="project-desc">
+        Enhanced a large-scale analytics platform with GenAI capabilities for intelligent retrieval and summarization of SEO and organic search performance data. Built semantic search pipelines and LLM-based summarization to surface contextual keyword trend insights. Designed event-driven AWS Lambda workflows with S3 triggers for scalable real-time data ingestion and AI-powered analytics reporting.
+      </div>
+      <div class="project-tech">
+        <span class="tech-pill">AWS Lambda</span>
+        <span class="tech-pill">S3</span>
+        <span class="tech-pill">EventBridge</span>
+        <span class="tech-pill">HuggingFace</span>
+        <span class="tech-pill">OpenAI API</span>
+        <span class="tech-pill">FAISS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">💬</div>
+        <div class="project-badges">
+          <span class="project-badge badge-nlp">NLP</span>
+          <span class="project-badge badge-genai">GenAI</span>
+        </div>
+      </div>
+      <div class="project-title">Olympics Sentiment Analysis Dashboard</div>
+      <div class="project-desc">
+        Real-time sentiment intelligence system for Olympics audience data. Built transformer-based (RoBERTa) sentiment classification pipelines capable of processing thousands of social media signals per minute. Integrated LLM summarization to generate executive-level contextual sentiment reports automatically. Powered strategic decisions for media and communications teams with dynamic dashboards.
+      </div>
+      <div class="project-tech">
+        <span class="tech-pill">RoBERTa</span>
+        <span class="tech-pill">PyTorch</span>
+        <span class="tech-pill">LLM APIs</span>
+        <span class="tech-pill">FastAPI</span>
+        <span class="tech-pill">Plotly Dash</span>
+        <span class="tech-pill">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🏗️</div>
+        <div class="project-badges">
+          <span class="project-badge badge-data">Data Eng</span>
+          <span class="project-badge badge-genai">GenAI</span>
+        </div>
+      </div>
+      <div class="project-title">Tedax Big Data Analytics Platform</div>
+      <div class="project-desc">
+        Built scalable end-to-end data ingestion and transformation pipelines following the Medallion Architecture (Bronze → Silver → Gold). Integrated GenAI-powered retrieval mechanisms for contextual analytics on top of processed data. Designed metadata-driven workflow automation to improve enterprise data discoverability — reducing analyst query time by 60% through intelligent data cataloging.
+      </div>
+      <div class="project-tech">
+        <span class="tech-pill">AWS Glue</span>
+        <span class="tech-pill">Snowflake</span>
+        <span class="tech-pill">S3</span>
+        <span class="tech-pill">Medallion Arch</span>
+        <span class="tech-pill">LangChain</span>
+        <span class="tech-pill">Chroma</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📈</div>
+        <div class="project-badges">
+          <span class="project-badge badge-ml">ML</span>
+          <span class="project-badge badge-genai">GenAI</span>
+        </div>
+      </div>
+      <div class="project-title">Stock Market AI Analyst Tool</div>
+      <div class="project-desc">
+        Predictive analytics system combining classical ML forecasting with LLM-based narrative generation. Built LSTM and XGBoost models for price trend prediction and anomaly detection across equity markets. Integrated GPT-4 to generate contextual market insight narratives and investment summaries from model outputs — bridging quantitative signals with human-readable strategic analysis.
+      </div>
+      <div class="project-tech">
+        <span class="tech-pill">LSTM</span>
+        <span class="tech-pill">XGBoost</span>
+        <span class="tech-pill">GPT-4</span>
+        <span class="tech-pill">LangChain</span>
+        <span class="tech-pill">Scikit-learn</span>
+        <span class="tech-pill">Plotly</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🔎</div>
+        <div class="project-badges">
+          <span class="project-badge badge-ml">ML</span>
+          <span class="project-badge badge-nlp">MLOps</span>
+        </div>
+      </div>
+      <div class="project-title">IISC Log Anomaly Detector</div>
+      <div class="project-desc">
+        Production-grade anomaly detection system for infrastructure log analysis developed in collaboration with IISC researchers. Combined unsupervised ML models (Isolation Forest, Autoencoders) with LLM-based contextual summarization to interpret anomalous patterns and generate human-readable incident reports. Reduced mean time to detect (MTTD) by 70% through automated proactive alerting.
+      </div>
+      <div class="project-tech">
+        <span class="tech-pill">Isolation Forest</span>
+        <span class="tech-pill">Autoencoders</span>
+        <span class="tech-pill">PyTorch</span>
+        <span class="tech-pill">OpenAI API</span>
+        <span class="tech-pill">FastAPI</span>
+        <span class="tech-pill">MLflow</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS & EDUCATION -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <div class="section-tag">Credentials</div>
+    <h2 class="section-title">Certifications & <span>Education</span></h2>
+  </div>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-name">AWS Solutions Architect</div>
+        <div class="cert-org">Amazon Web Services · Certified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">❄️</div>
+      <div>
+        <div class="cert-name">Snowflake Data Platform</div>
+        <div class="cert-org">Snowflake · Certified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">B.Tech in Computer Science</div>
+        <div class="cert-org">KL University · CGPA 8.3/10 · 2019–2023</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:2rem;">
+    
+    <div class="cert-card" style="background:rgba(245,158,11,0.05);border-color:rgba(245,158,11,0.2);width:32%;display:inline-flex;margin-right:1%;">
+        <div class="cert-icon" style="background:rgba(245,158,11,0.1);">🏆</div>
+        <div>
+            <div class="cert-name">Project Excellence Award</div>
+            <div class="cert-org">Tata Elxsi · Recognition for AI Platform Delivery</div>
+        </div>
+    </div>
+
+    <div class="cert-card" style="background:rgba(245,158,11,0.05);border-color:rgba(245,158,11,0.2);width:32%;display:inline-flex;margin-right:1%;">
+        <div class="cert-icon" style="background:rgba(245,158,11,0.1);">🏆</div>
+        <div>
+            <div class="cert-name">Tata Innovista Award</div>
+            <div class="cert-org">Tata Elxsi · Recognition for Data & AI Innovations</div>
+        </div>
+    </div>
+
+    <div class="cert-card" style="background:rgba(245,158,11,0.05);border-color:rgba(245,158,11,0.2);width:32%;display:inline-flex;">
+        <div class="cert-icon" style="background:rgba(245,158,11,0.1);">⭐</div>
+        <div>
+            <div class="cert-name">Extra Mile Award</div>
+            <div class="cert-org">Tata Elxsi · Outstanding Contribution to AI Platform Delivery</div>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's Build Something <span>Intelligent</span></h2>
+    <p>
+      I'm open to senior AI/ML roles, GenAI consulting, and interesting agentic AI projects. Whether it's a full-time position or a challenging build — let's talk.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:bharat.ravur@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        bharat.ravur@gmail.com
+      </a>
+      <a href="tel:+919390202937" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.12 2.22 2 2 0 012.1 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.36-1.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 93902 02937
+      </a>
+      <a href="https://linkedin.com/in/" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Popuri Bharath · Crafted with precision</p>
+  <p>Senior Data Scientist · GenAI & MLOps Engineer</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx+'px';
+    ring.style.top = ry+'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .skill-tag, .about-card, .project-card, .cert-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .timeline-item, .project-card').forEach(el => observer.observe(el));
+
+  // Stagger project cards
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.08) + 's';
+  });
+</script>
+</body>
+</html>
